@@ -1,4 +1,4 @@
-# [🎥 Explicación funciones Javascript](https://www.youtube.com/)
+# [🎥 Explicación funciones Javascript](https://youtu.be/kG-qUAPTPUQ)
 
 # ANDURIL INDUSTRIES — MACHINE SHOP INVENTORY SYSTEM
 

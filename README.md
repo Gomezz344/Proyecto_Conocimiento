@@ -1,132 +1,239 @@
-# Proyecto de Conocimiento — Inventario Machine Shop
-## Anduril Industries · SENA Formación 3406211
+# [🎥 Explicación funciones Javascript](https://www.youtube.com/)
+
+# ANDURIL INDUSTRIES — MACHINE SHOP INVENTORY SYSTEM
+
+Sistema de gestión de inventario desarrollado en JavaScript para controlar partes y componentes de una machine shop industrial enfocada en sistemas autónomos.
 
 ---
 
-## ¿Qué es este proyecto?
+# 📋 Descripción
 
-Es una actividad de evaluación del módulo de JavaScript donde debes completar un sistema de inventario web ya parcialmente construido. La interfaz, los estilos y la lógica de navegación están listos. Tu trabajo es implementar las **6 funciones JavaScript** que realizan los cálculos de inventario.
+Este proyecto simula un sistema de inventario para una bodega industrial de Anduril Industries.
+
+La aplicación permite:
+
+* Visualizar partes disponibles
+* Registrar entradas y salidas de inventario
+* Calcular el valor total del inventario
+* Verificar alertas de stock mínimo
+* Controlar capacidad máxima de almacenamiento
+* Mostrar porcentajes de ocupación
+* Llevar historial de movimientos
+
+La interfaz gráfica y el DOM ya están implementados.
+El objetivo principal del ejercicio es implementar y comprender las funciones principales de lógica en JavaScript.
 
 ---
 
-## Cómo ejecutar la aplicación
+# 🧠 Conceptos aplicados
 
-No necesitas servidor ni instalación.
+Este proyecto utiliza conceptos fundamentales de JavaScript:
 
-1. Clona o descarga este repositorio en tu equipo.
-2. Abre el archivo `inventario_machineshop.html` directamente en tu navegador (doble clic o arrastrar a Chrome/Firefox/Edge).
-3. La aplicación cargará de inmediato.
-
-> Usa **F12 → Console** para ver errores en tiempo real mientras desarrollas.
+* Variables
+* Funciones
+* Objetos
+* Arreglos
+* Ciclos `for`
+* Condicionales
+* Operadores aritméticos
+* Operadores de comparación
+* Métodos de arreglos (`find`, `filter`, `forEach`)
+* Manipulación del DOM
+* Booleanos (`true` / `false`)
 
 ---
 
-## Estructura de archivos
+# 📦 Estructura de datos
 
+El sistema utiliza un arreglo global llamado `partes`.
+
+Cada objeto representa una parte física del inventario:
+
+```javascript
+{
+    id: "AND-MECH-001",
+    nombre: "Actuador Lineal 24V DC",
+    categoria: "mecanica",
+    cantidad: 45,
+    cantidad_minima: 10,
+    capacidad_maxima: 100,
+    precio_unitario: 320.50
+}
 ```
-Proyecto_conocimiento/
-│
-├── inventario_machineshop.html   ← Interfaz. No modificar.
-│
-├── css/
-│   └── styles-inventario.css    ← Estilos. No modificar.
-│
-├── js/
-│   └── control-inventario.js    ← ✏ AQUÍ VA TU CÓDIGO
-│
-├── ENUNCIADO_RUBRICA.md         ← Instrucciones detalladas y rubrica
-└── README.md                    ← Este archivo
+
+---
+
+# ⚙️ Funciones implementadas
+
+---
+
+## 1. calcularValorParte(parte)
+
+Calcula el valor monetario total de una parte.
+
+### Fórmula
+
+```javascript
+cantidad * precio_unitario
+```
+
+### Ejemplo
+
+```javascript
+calcularValorParte(parte)
+```
+
+Retorna:
+
+```javascript
+14422.5
 ```
 
 ---
 
-## Instrucciones paso a paso
+## 2. calcularTotalInventario(listado)
 
-### Paso 1 — Estudia la aplicación antes de tocar código
+Recorre todas las partes del inventario y suma su valor total.
 
-Abre `inventario_machineshop.html` en el navegador. Observa:
-- El panel izquierdo muestra las partes pero algunas barras no cargan.
-- El panel inferior dice `$ ⚠ implementar función`.
-- El panel derecho muestra `⚠ implementar` en los campos de valor y porcentaje.
-- Al intentar registrar una entrada o salida, aparece un aviso de función no implementada.
+### Conceptos utilizados
 
-Eso es normal. Así debe verse **antes** de tu trabajo.
+* Ciclo `for`
+* Acumuladores
+* Reutilización de funciones
 
-### Paso 2 — Abre el archivo JS en tu editor
+### Resultado
 
+Devuelve el valor completo del inventario.
+
+---
+
+## 3. registrarEntrada(idParte, cantidad)
+
+Registra nuevas unidades en el inventario.
+
+### Características
+
+* Busca la parte por ID
+* Suma unidades
+* Evita superar la capacidad máxima usando `Math.min()`
+
+### Retorno
+
+```javascript
+true  // operación exitosa
+false // error
 ```
-js/control-inventario.js
+
+---
+
+## 4. registrarSalida(idParte, cantidad)
+
+Retira unidades del inventario.
+
+### Validaciones
+
+* Verifica que exista la parte
+* Verifica stock suficiente
+* Evita cantidades negativas
+
+### Resultado
+
+Actualiza el stock disponible.
+
+---
+
+## 5. calcularPorcentajeOcupacion(parte)
+
+Calcula el porcentaje de ocupación del almacenamiento.
+
+### Fórmula
+
+```javascript
+(parte.cantidad / parte.capacidad_maxima) * 100
 ```
 
-Localiza la sección marcada con el encabezado `TAREAS DEL APRENDIZ`. Encontrarás **6 funciones** con cuerpos vacíos y bloques de comentarios `// TODO`.
+### Ejemplo
 
-### Paso 3 — Implementa cada función en orden
-
-Comienza por la Función 1 (`calcularValorParte`) ya que las demás dependen de ella. El comentario de cada función describe:
-- Qué recibe como parámetro
-- Qué debe retornar
-- Qué concepto de JavaScript aplica
-
-### Paso 4 — Verifica cada función en el navegador
-
-Después de implementar cada función, recarga la página (F5) y comprueba:
-
-| Función implementada | Qué cambia en la interfaz |
-|---|---|
-| `calcularValorParte` | Panel derecho muestra "VALOR EN STOCK" en dólares |
-| `calcularTotalInventario` | Barra inferior muestra el total del inventario |
-| `calcularPorcentajeOcupacion` | Barras de las tarjetas y del panel derecho se llenan |
-| `verificarStockMinimo` | Tarjetas cambian a naranja/rojo según el stock |
-| `registrarEntrada` | El botón "▲ REGISTRAR ENTRADA" funciona y el log aparece |
-| `registrarSalida` | El botón "▼ REGISTRAR SALIDA" funciona con validación |
-
-### Paso 5 — Prueba los casos límite
-
-Antes de entregar, verifica estos escenarios:
-- Registra una salida con una cantidad **mayor** al stock disponible → debe aparecer el mensaje de error en rojo.
-- Registra una entrada que lleve el stock **justo al máximo** → no debe superar `capacidad_maxima`.
-- Usa el filtro **"⚠ ALERTA"** del panel izquierdo → solo deben aparecer las partes en estado bajo stock o crítico.
+```javascript
+50%
+```
 
 ---
 
-## Conceptos JavaScript que aplica cada función
+## 6. verificarStockMinimo(parte)
 
-| Función | Unidad de referencia | Concepto |
-|---|---|---|
-| `calcularValorParte` | Unidad 1 + Unidad 2 | `var`/`let`, operador `*` |
-| `calcularTotalInventario` | Unidad 3 | Arreglos, bucles, acumulación |
-| `registrarEntrada` | Unidad 1 | Asignación `=`, operador `+` |
-| `registrarSalida` | Unidad 1 + Unidad 2 | Asignación `=`, operador `-`, condicional `if` |
-| `calcularPorcentajeOcupacion` | Unidad 2 | Operadores `/` y `*` |
-| `verificarStockMinimo` | Unidad 2 | Operadores de comparación `<=`, tipo `Boolean` |
+Verifica si una parte alcanzó el límite mínimo de stock.
 
----
+### Comparación
 
-## Reglas de entrega
+```javascript
+parte.cantidad <= parte.cantidad_minima
+```
 
-1. Solo se califica el archivo `js/control-inventario.js`.
-2. No se aceptan modificaciones al HTML ni al CSS.
-3. No se permite el uso de librerías externas (jQuery, lodash, etc.).
-4. El código debe ejecutarse sin errores en la consola del navegador.
-5. Se entrega el archivo JS en la plataforma de aprendizaje o al instructor antes de la fecha indicada.
+### Resultado
+
+```javascript
+true  // bajo stock
+false // stock normal
+```
 
 ---
 
-## Errores frecuentes
+# 🖥️ Funcionalidades del sistema
 
-| Error | Causa probable |
-|---|---|
-| `TypeError: calcularValorParte is not a function` | La función tiene un error de sintaxis y no se declaró |
-| `NaN` en el panel inferior | El acumulador no se inicializó con un valor numérico |
-| Barra de stock siempre al 100% | El porcentaje se calculó en escala 0-1, no 0-100 |
-| El stock baja aunque no hay suficiente | Falta el condicional de validación en `registrarSalida` |
-| Las alertas no aparecen | `verificarStockMinimo` retorna un string en lugar de `Boolean` |
+El sistema incluye:
+
+* Panel de inventario
+* Filtros por categoría
+* Indicadores visuales de alerta
+* Historial de movimientos
+* Cálculo automático del valor total
+* Barras de ocupación
+* Actualización dinámica de interfaz
 
 ---
 
-## Recursos de consulta
+# 🚀 Inicialización del sistema
 
-- Archivos de clase en `1_Clase_Variables/`, `2_Clases_Tipos_Datos/`, `3_Clases_Estructuras_Datos/`
-- Consola del navegador: **F12 → Console**
-- Depuración paso a paso: **F12 → Sources → establecer breakpoints**
-- Enunciado completo y rúbrica: `ENUNCIADO_RUBRICA.md`
+El sistema ejecuta automáticamente:
+
+```javascript
+actualizarReloj();
+poblarSelectParte();
+renderizarListaPartes(partes);
+renderizarLog();
+```
+
+Esto:
+
+* Actualiza el reloj UTC
+* Carga el selector de partes
+* Renderiza inventario
+* Muestra historial
+
+---
+
+# 📁 Tecnologías utilizadas
+
+* JavaScript Vanilla
+* HTML
+* CSS
+* Manipulación del DOM
+
+---
+
+# 🎯 Objetivo educativo
+
+Este proyecto fue diseñado para practicar:
+
+* Lógica de programación
+* Gestión de inventarios
+* Manipulación de arreglos y objetos
+* Programación modular
+* Interacción con interfaces web
+
+---
+
+# 📌 Autor
+
+Proyecto académico orientado al aprendizaje de JavaScript y estructuras de datos.

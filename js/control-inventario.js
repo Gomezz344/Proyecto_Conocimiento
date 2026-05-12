@@ -181,7 +181,7 @@ let historialMovimientos = [];
 // ─────────────────────────────────────────────────────────────────────────────
 
 function calcularValorParte(parte) {
-    let valorTotal = parte.cantidad * parte.costo;
+    let valorTotal = parte.cantidad * parte.precio_unitario;
     return valorTotal
     // TODO: Declarar una variable que almacene el resultado de la operación
     //       entre la cantidad en existencia y el costo por unidad individual.
@@ -265,20 +265,16 @@ function registrarEntrada(idParte, cantidad) {
 
 function registrarSalida(idParte, cantidad) {
 
-    // La búsqueda de la parte en el arreglo ya está resuelta.
     var parte = partes.find(function(p) { return p.id === idParte; });
 
     if (!parte) {
         return false;
     }
 
-    // TODO: Evaluar si la cantidad disponible permite realizar el retiro.
-    //       Si no hay suficiente stock, retornar false sin modificar nada.
+    if (cantidad > parte.cantidad) return false;
 
-    // TODO: Asignar a la propiedad cantidad de la parte encontrada
-    //       el valor que resulta de descontar las unidades retiradas.
-
-    // TODO: Retornar true para confirmar que la operación se realizó.
+    parte.cantidad = parte.cantidad - cantidad;
+    return true;
 
 }
 
@@ -294,7 +290,8 @@ function registrarSalida(idParte, cantidad) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function calcularPorcentajeOcupacion(parte) {
-    
+    const porcentaje = (parte.cantidad / parte.capacidad_maxima) * 100;
+    return porcentaje;
     // TODO: Calcular qué proporción de la capacidad total representa
     //       la cantidad actual, expresada en porcentaje (0 a 100).
 
@@ -314,7 +311,7 @@ function calcularPorcentajeOcupacion(parte) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function verificarStockMinimo(parte) {
-
+    return parte.cantidad <= parte.cantidad_minima;
     // TODO: Comparar la cantidad actual con el umbral de alerta.
     //       Retornar el resultado de esa comparación directamente.
 
